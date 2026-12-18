@@ -32,9 +32,9 @@
     #scene-transition .transition-actions a:focus-visible { outline: 2px solid #a0f3d1; outline-offset: 4px }
     @keyframes vetic-show-retry { to { visibility: visible } }
   </style>
-  <script type="module" crossorigin src="./assets/campus-BRn4rWtt.js"></script>
+  <script type="module" crossorigin src="./assets/campus-BxfHA7l2.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="stylesheet" crossorigin href="./assets/campus-Odv6YKKw.css">
+  <link rel="stylesheet" crossorigin href="./assets/campus-D5Dgp446.css">
 </head>
 <body class="entry-required">
   <dialog id="scene-transition" open aria-modal="true" aria-labelledby="transition-title" aria-describedby="transition-detail">
@@ -97,6 +97,7 @@
         <button id="open-room-gallery" type="button" hidden>Galería de la sala</button>
         <a href="./" style="color:inherit;padding:12px;display:block">← Portada de Vetic</a>
         <button id="go-equinos">Sala · Campus Equino <small>Entrar a la sala dedicada a los caballos</small></button>
+        <button id="go-odontologia">Sala · Odontología <small>Explora el cráneo canino y practica con instrumental</small></button>
         <button id="go-endoscopy">Cubículo SLEV · Endoscopia canina <small>Simulador de esófago y estómago · Lobby</small></button>
         <button id="go-ultrasound">Cubículo de Ecografía Canina <small>Explora el abdomen con un transductor · Lobby</small></button>
         <button id="go-equine-quiz" hidden>Reto veterinario <small>Preguntas con explicación · 80 puntos</small></button>
@@ -151,7 +152,7 @@
           <button id="open-account" type="button">◉ Mi cuenta</button>
           <button id="close-account-session" type="button" hidden>Cerrar sesión</button>
         </div>
-        <details class="menu-section"><summary>◉ Voz, cámara y pantalla</summary><div class="menu-section-body">
+        <details class="menu-section"><summary>◉ Voz y pantalla</summary><div class="menu-section-body">
         <div class="settings-controls">
           <button id="conference-reopen">Micrófono y presentación</button>
           <button id="menu-go-conference">Ir al auditorio para presentaciones</button>
@@ -178,12 +179,14 @@
         </div></details>
         <details class="menu-section"><summary>✓ Mi progreso</summary><div class="menu-section-body">
         <p id="saved-progress"></p>
+        <p id="practice-summary" hidden></p>
         <small id="save-status" role="status"></small>
         <small id="participant-ref"></small>
+        <small id="previous-progress" hidden>Este navegador conserva récords anteriores al guardado por cuenta. Se mantienen separados porque podrían pertenecer a distintos estudiantes.</small>
         </div></details>
         <details class="menu-section"><summary>⚙ Sonidos y comodidad</summary><div class="menu-section-body">
         <div class="settings-controls"><button id="ambient-toggle" aria-pressed="true">Sonido ambiente: activado</button><button id="game-sound-toggle" aria-pressed="true">Efectos de juegos: activados</button><button id="fall-toggle" aria-pressed="true">Caída al fallar: activada</button></div>
-        <small>El sonido empieza al tocar la pantalla. En VR la caída mantiene la orientación de tu cabeza. Puedes desactivarla aquí antes de entrar.</small>
+        <small>El sonido empieza al tocar la pantalla. En VR o con movimiento reducido se desactiva la caída.</small>
         </div></details>
         <details class="menu-section"><summary>ⓘ Movimiento y ayuda</summary><div class="menu-section-body">
         <button id="go-lobby">Volver a recepción</button><button id="go-second">Stand Escudo VET</button>
@@ -226,14 +229,14 @@
   <section id="quick-help-panel" aria-label="Ayuda rápida" hidden>
     <div class="conference-heading"><strong>Explora a tu ritmo</strong><button id="close-quick-help" aria-label="Cerrar ayuda">×</button></div>
     <p><b>☰ Explorar, a la izquierda:</b> abre los destinos y elige un stand o juego.</p>
-    <p><b>Barra inferior:</b> micrófono, megáfono, ambiente, cámara, compartir pantalla, pantalla completa, ajustes y ayuda. Rojo y tachado indica micro o cámara apagados; verde indica activado. El botón de pantalla completa sirve para entrar y salir; en PC también puedes salir con Escape.</p>
-    <p><b>En celular:</b> pulsa los tres puntos de la barra inferior para abrir cámara, megáfono, sonido y otros controles. Al entrar intentamos activar pantalla completa horizontal; si el navegador no gira, gira el celular. «Salir ⤢» arriba permite volver a la ventana.</p>
+    <p><b>Barra inferior.</b> El micrófono funciona por cercanía. El megáfono llega al grupo de voz. El micro tachado está apagado. Al ver una clase, se cierra la llamada. Al volver, enciende el micro solo si quieres hablar.</p>
+    <p><b>En celular.</b> Pulsa los tres puntos para acceder al megáfono, el ambiente, los ajustes y la ayuda. Gira el celular si el navegador no lo hace. Pulsa «Salir ⤢» para volver a la ventana.</p>
     <p><b>Para conversar:</b> activa el micrófono y permite su uso. Cerca se oye más fuerte; la voz se desvanece hasta 14 metros. El megáfono se oye en toda esta sala. Al apagar el micro también se apaga el megáfono. Requiere conectar LiveKit en el servidor; el indicador muestra si la voz está disponible.</p>
     <p><b>Juegos:</b> al iniciar te colocamos frente al panel. Los avatares que lo tapen se ocultan solo para ti durante la ronda; regresan al terminar o salir.</p>
     <p><b>Canasta NutriVet:</b> en PC o celular, toca el balón, desliza hacia el aro y suelta; la dirección, velocidad y recorrido controlan el tiro. En VR, aprieta el gatillo sobre el balón, mueve la mano y suelta para lanzarlo.</p>
     <p><b>PC:</b> WASD o las flechas del teclado para caminar, Shift para correr y Espacio para saltar. Arrastra para mirar y haz clic para interactuar.</p>
     <p><b>Celular:</b> camina con el joystick de la izquierda y mira arrastrando por la zona libre. A la derecha están Correr, Saltar e Interactuar. Correr cambia la velocidad del joystick; no avanza por sí solo.</p>
-    <p><b>Meta Quest:</b> entra a VR desde el menú de la derecha. Mueve el joystick izquierdo para caminar. Pulsa B, Y o el joystick derecho para abrir las opciones. Para sujetar, mantén el botón de agarre o junta pulgar e índice cerca de la pieza si tienes seguimiento de manos.</p>
+    <p><b>Meta Quest.</b> Entra a VR desde el menú de la derecha. Camina con el joystick izquierdo. Abre Opciones con B, Y o el joystick derecho. Con manos, junta pulgar y dedo medio durante un segundo con el índice extendido. Pulsa «Explorar estaciones y clases» para desplazarte. Para sujetar, utiliza el agarre lateral o junta pulgar e índice. En el cráneo, toca brevemente para identificar o mantén la pinza para agarrar.</p>
   </section>
   <div id="status" role="status" aria-live="polite">Cargando tus stands…</div>
   <output id="target-progress" class="sr-only" aria-live="off" aria-label="Progreso de Escudo VET"></output>
@@ -261,14 +264,14 @@
     <details><summary>Cómo participar</summary>
       <p>Hasta 6 personas conectadas a voz en esta prueba. Entrar nunca enciende tu micrófono ni tu cámara. Puedes caminar entre stands sin cortar la voz. Al cambiar de sala o desconectar se apagan los medios. Usa audífonos para evitar eco.</p>
       <p>Micrófono: volumen por distancia. Megáfono: toda la sala; al desactivarlo vuelves a voz cercana. En esta prueba todos pueden usarlo. Pedir la palabra está disponible aquí y en la consola del auditorio.</p>
-      <p>Solo el presentador autorizado puede compartir pantalla desde un navegador compatible. En Quest puedes ver la presentación y usar los botones del espacio con el gatillo. El visor puede no ofrecer cámara.</p>
+      <p>Solo el presentador autorizado puede compartir pantalla desde un navegador compatible. En Quest puedes ver la presentación y usar los botones del espacio con el gatillo.</p>
       <p>La llamada usa LiveKit. No se graba desde esta aplicación.</p>
       <button id="conference-copy-id">Copiar mi ID para ser presentador</button>
     </details>
   </section>
   <section id="presentation-view" role="dialog" aria-modal="true" aria-label="Presentación ampliada" hidden>
     <header><strong>Presentación en directo</strong><button id="presentation-close">Cerrar presentación</button></header>
-    <p id="presentation-empty">La presentación aparecerá aquí cuando el expositor comparta su pantalla o cámara.</p>
+    <p id="presentation-empty">La presentación aparecerá aquí cuando el expositor comparta su pantalla.</p>
     <video id="presentation-video" autoplay playsinline muted hidden></video>
   </section>
   <div id="fall-overlay" aria-hidden="true" hidden></div>

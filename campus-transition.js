@@ -82,11 +82,11 @@
     document.documentElement.classList.remove('scene-loading');
   }
 
-  function fail(message) {
+  function fail(message, heading = 'No se pudo abrir la sala') {
     clearTimers();
     updateLinks();
     dialog.dataset.error = 'true';
-    title.textContent = 'No se pudo abrir la sala';
+    title.textContent = heading;
     detail.textContent = message || 'Vuelve a cargar para intentarlo de nuevo.';
     open();
   }
