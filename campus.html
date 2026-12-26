@@ -32,9 +32,9 @@
     #scene-transition .transition-actions a:focus-visible { outline: 2px solid #a0f3d1; outline-offset: 4px }
     @keyframes vetic-show-retry { to { visibility: visible } }
   </style>
-  <script type="module" crossorigin src="./assets/campus-BxfHA7l2.js"></script>
+  <script type="module" crossorigin src="./assets/campus-S4HdIzKn.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="stylesheet" crossorigin href="./assets/campus-D5Dgp446.css">
+  <link rel="stylesheet" crossorigin href="./assets/campus-BtkIfcVK.css">
 </head>
 <body class="entry-required">
   <dialog id="scene-transition" open aria-modal="true" aria-labelledby="transition-title" aria-describedby="transition-detail">
@@ -51,11 +51,31 @@
     </div>
   </dialog>
   <script src="./campus-transition.js?v=2"></script>
-  <section id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-title">
-    <form id="entry-form">
-      <div class="entry-mark" aria-hidden="true">✦</div>
-      <small>VETIC · EQUIPO VETERINARIO</small>
-      <h1 id="entry-title">¿Cómo te llamas?</h1>
+  <section id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <section id="access-choice" class="access-card">
+      <div class="access-art">
+        <div class="veti-orbit" aria-hidden="true"><span class="veti-character"></span></div>
+        <button type="button" id="access-tip" aria-label="Otro consejo de Veti"><strong>Veti <span>· Tu guía</span></strong><span id="access-advice" aria-live="polite">¿Vienes a clase? Usa el correo de tu matrícula.</span><span aria-hidden="true">↻</span></button>
+      </div>
+      <div class="access-content">
+        <img class="access-brand" src="./media/brand/vetic-positive.svg" alt="Vetic" width="111" height="81">
+        <h1 id="access-title" tabindex="-1">Entra al campus</h1>
+        <p id="access-notice" role="status"></p>
+        <p class="access-intro">Elige cómo quieres empezar.</p>
+        <button type="button" class="access-path" id="access-google">
+          <img src="./media/brand/google-sign-in.svg" width="26" height="26" alt="">
+          <span>Ingresar con Google<small>Estudiantes · Clases asignadas</small></span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="access-path" id="access-guest">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.7 7.3-3 6.4-6.4 3 3-6.4z"/></svg>
+          <span>Entrar como invitado<small>Lobby, stands y juegos abiertos</small></span><span aria-hidden="true">→</span>
+        </button>
+        <a href="./privacidad.html" target="_blank" rel="noopener">Privacidad y uso de datos ↗</a>
+      </div>
+    </section>
+    <form id="entry-form" hidden>
+      <button id="access-back" type="button" class="entry-secondary">← Volver</button>
+      <h1 id="entry-title" tabindex="-1">Tu visita al lobby</h1>
       <p>Tu nombre aparecerá junto a tu personaje.</p>
       <label for="entry-name">Tu nombre</label>
       <input id="entry-name" name="nickname" autocomplete="nickname" minlength="2" maxlength="18" required placeholder="Escribe tu nombre" />
@@ -69,20 +89,21 @@
       <label class="visit-consent"><input id="entry-email-consent" type="checkbox" required /> Autorizo guardar este correo con mi visita durante 30 días.</label>
       </div>
       <label class="visit-consent"><input id="entry-news-consent" type="checkbox" /> Autorizo recibir correos de actualización en educación (opcional).</label>
-      <p id="entry-visit-notice" class="visit-notice">El organizador podrá consultar tu nombre, correo, sala, dispositivo y tiempo aproximado de visita durante 30 días. El correo de invitado no se verifica ni crea una cuenta. No grabamos tu pantalla, cámara ni conversaciones para estas estadísticas.</p>
+      <p id="entry-visit-notice" class="visit-notice">El organizador podrá consultar tu nombre, correo, sala, dispositivo y tiempo aproximado de visita durante 30 días. El acceso de invitado se limita al lobby. No grabamos tu pantalla, cámara ni conversaciones para estas estadísticas.</p>
       <button id="entry-submit" type="submit">Entrar como invitado →</button>
-      <small class="entry-screen-note">Al entrar se intentará activar pantalla completa. En celular, usa el modo horizontal. Puedes salir con «Salir ⤢».</small>
+      <small class="entry-screen-note">Intentaremos abrir en pantalla completa. Puedes salir con ⤢.</small>
       <div class="entry-account-actions">
         <button id="entry-account-open" class="entry-secondary" type="button"><span class="entry-option-icon" aria-hidden="true">↪</span>Iniciar sesión</button>
         <button id="entry-microsoft-open" class="entry-secondary" type="button" hidden>Ingresar con Microsoft</button>
       </div>
-      <p id="entry-message" role="status">Conservaremos tus respuestas y récords al volver desde este navegador.</p>
-      <small>Una pestaña activa por navegador. No necesitas crear una cuenta.</small>
+      <p id="entry-message" role="status"></p>
+
     </form>
     <section id="entry-account" hidden aria-label="Cuenta VETIC">
-      <button id="entry-account-back" class="entry-secondary" type="button">← Volver y entrar como invitado</button>
+      <span id="access-account-title" hidden>Cuenta de Vetic</span>
+      <button id="entry-account-back" class="entry-secondary" type="button">← Volver a la entrada</button>
       <div id="entry-pharmacology-account" hidden>
-        <p>Inicia sesión con una cuenta verificada que use <strong id="entry-pharmacology-address"></strong>. Si prefieres Google, <a href="https://support.google.com/accounts/answer/27441?hl=es-419" target="_blank" rel="noopener noreferrer">puedes crear una cuenta de Google con ese mismo correo</a>.</p>
+        <p>Inicia sesión con una cuenta verificada que use <strong id="entry-pharmacology-address"></strong>.</p>
         <p id="entry-pharmacology-status" role="status"></p>
       </div>
       <div id="entry-account-content"></div>
@@ -101,8 +122,8 @@
         <button id="go-endoscopy">Cubículo SLEV · Endoscopia canina <small>Simulador de esófago y estómago · Lobby</small></button>
         <button id="go-ultrasound">Cubículo de Ecografía Canina <small>Explora el abdomen con un transductor · Lobby</small></button>
         <button id="go-equine-quiz" hidden>Reto veterinario <small>Preguntas con explicación · 80 puntos</small></button>
-        <button id="go-equine-map" hidden>Mapa del caballo <small>Reconoce seis regiones · 60 puntos</small></button>
-        <button id="go-equine-muscles" hidden>MusculoLab <small>Anatomía muscular equina · 60 puntos</small></button>
+        <button id="go-equine-map" hidden>Mapa del caballo <small>Estudia 24 regiones y reconoce seis · 60 puntos</small></button>
+        <button id="go-equine-muscles" hidden>MúsculoLab <small>Anatomía muscular equina · 60 puntos</small></button>
         <button id="go-equine-gait" hidden>Paso a paso <small>Aprende los apoyos del paso y el trote</small></button>
         <button id="go-equine-care" hidden>Prepara el box <small>Elige los elementos seguros del establo</small></button>
         <button id="go-equine-horses" hidden>Visitar los caballos <small>Observa los boxes y sus animales</small></button>
@@ -110,9 +131,10 @@
         <button id="go-dental-skull" hidden>Cráneo canino 3D <small>Explora 42 dientes o juega a identificarlos</small></button>
         <button id="go-dental-tooth" hidden>Colmillo maxilar <small>Compara la superficie con el corte longitudinal</small></button>
         <button id="go-dental-tools" hidden>Instrumental odontológico <small>Reconoce los instrumentos y su función</small></button>
-        <button id="go-dental-anatomy" hidden>Anatomía dental <small>Identifica las estructuras del diente</small></button>
-        <button id="go-dental-prevention" hidden>Prevención oral <small>Elige cómo cuidar la salud oral</small></button>
-        <button id="go-dental-clinical" hidden>Clínica dental <small>Practica con decisiones de consulta</small></button>
+        <button id="go-dental-anatomy" hidden>Anatomía dental <small>Compara la dentición decidua y permanente</small></button>
+        <button id="go-dental-prevention" hidden>Prevención oral <small>Estudia la placa, el cálculo y la encía</small></button>
+        <button id="go-dental-clinical" hidden>Clínica dental <small>Atlas periodontal y casos de consulta</small></button>
+        <button id="go-pharma-guide" hidden>Veti · Guía del laboratorio <small>Consejos y recorridos interactivos</small></button>
         <button id="go-pharma-renal" hidden>Caso clínico · Bruno <small>Dolor y enfermedad renal · historia, mesa y evolución</small></button>
         <button id="go-pharma-feline" hidden>Caso clínico · Mora <small>Hipertiroidismo felino · tratamiento y seguimiento</small></button>
         <button id="go-pharma-adme" hidden>Ruta ADME <small>Absorción, distribución, metabolismo y excreción</small></button>

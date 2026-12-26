@@ -16,8 +16,13 @@
   "creditBalanceBefore": 609.9,
   "creditBalanceAfter": 608.9,
   "purchaseMade": false,
-  "bytes": 1670504,
-  "sha256": "c8ac2dbb9722e7f50702d843a6b5e2ae1a43c2751d00c16c6fc4167b93c2790e",
+  "originalGeneration": {
+    "bytes": 1670504,
+    "sha256": "c8ac2dbb9722e7f50702d843a6b5e2ae1a43c2751d00c16c6fc4167b93c2790e"
+  },
+  "processing": "Recomputed vertex normals for smooth shading. Surface accuracy and hidden anatomy remain unverified.",
+  "bytes": 1749596,
+  "sha256": "0d3bf2e4f82a1d787ab4a0e87086f6b2b9c687edf4409405ec12bd272c81ab40",
   "triangles": 9098,
   "vertices": 6580,
   "meshes": 1,
